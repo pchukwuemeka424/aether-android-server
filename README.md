@@ -2,8 +2,6 @@
 
 Aether is a local Android server dashboard. Install it on a phone running Termux, open the printed URL in any browser on the same Wi-Fi, and watch the device in real time. There is no account, password, or login screen.
 
-![Aether overview dashboard showing live CPU, memory, storage, battery, health score, alerts, and services](docs/screenshots/overview.png)
-
 ## Purpose
 
 Aether turns an Android phone into a small, always-on server that you can inspect from a laptop, tablet, or another phone. It is built for people who host personal apps, SSH into Termux, and need a clear view of CPU, memory, storage, battery, processes, projects, and alerts without installing a cloud agent or creating an account.
@@ -39,61 +37,39 @@ Laptop / phone browser on the same Wi-Fi
 
 The dashboard URL is printed by the installer and by `aether url`. Replace `DEVICE_IP` and `USER` with the values for that phone.
 
-## Screenshots
-
-These screenshots were captured from a live Aether install.
+## Dashboard
 
 ### Overview
 
 The overview page is the home screen. It shows the device name, LAN IP, health score, CPU, memory, storage, battery, active alerts, the system trend, and the status of `sshd`, the dashboard, and the collector.
 
-![Aether overview with health score, system trend, and running services](docs/screenshots/overview.png)
-
 ### Notifications
 
 The header bell shows the number of active alerts. Open it to read each warning, then use **View all alerts** to open the full Alerts page.
-
-![Aether notification panel listing swap and load warnings](docs/screenshots/notifications.png)
 
 ### Performance and memory
 
 Performance tracks current CPU, averages, peaks, load, and uptime. Memory tracks RAM, cache, swap, and recent history.
 
-![Aether performance page with CPU and load history](docs/screenshots/performance.png)
-
-![Aether memory page with RAM and swap history](docs/screenshots/memory.png)
-
 ### Projects
 
 Projects lists apps found in the Termux home directory. You can start, stop, restart, and read logs. New projects are registered with a folder that stays inside the home directory.
-
-![Aether projects page with the dashboard running and a register form](docs/screenshots/projects.png)
 
 ### Alerts
 
 Alerts lists live threshold warnings and a short history of recent changes. Default checks include memory, swap, battery, temperature, disk, load, and service health.
 
-![Aether alerts page with current warnings and history](docs/screenshots/alerts.png)
-
 ### SSH access
 
 SSH Access shows whether the daemon is running, the port, session count, and copy-ready login and monitor commands.
-
-![Aether SSH Access page with a copy-ready login command](docs/screenshots/ssh.png)
 
 ### Settings
 
 Settings stores refresh timing and warning thresholds in the browser. The product card shows the installed version, dashboard URL, install folder, and that login is not required. **Export snapshot** downloads the current metrics, history, and alerts as JSON.
 
-![Aether settings page with thresholds, product details, and no-login status](docs/screenshots/settings.png)
-
 ### Phone layout
 
 On a phone, Aether keeps the same live cards, health score, alerts, and notification panel. The menu button opens the full navigation.
-
-![Aether overview on a phone-sized screen](docs/screenshots/mobile.png)
-
-![Aether notifications panel on a phone-sized screen](docs/screenshots/mobile-notifications.png)
 
 ## Dashboard pages
 
@@ -199,7 +175,7 @@ From this project folder on a computer:
 bash pack.sh
 ```
 
-That creates `dist/aether-1.0.0.zip` for other people to install. The archive includes this README and the screenshots in `docs/screenshots`.
+That creates `dist/aether-1.0.0.zip` for other people to install.
 
 ## Notes
 
