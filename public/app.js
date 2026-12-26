@@ -618,16 +618,35 @@ function setPauseButton() {
 }
 
 function go(url) {
-  window.history.pushState({}, "", url);
-  showPage(currentPage());
-  if (latest) render(latest);
+  try {
+    window.history.pushState({}, "", url);
+    showPage(currentPage());
+    if (latest) render(latest);
+  } catch (err) {
+    console.error(err);
+    window.location.assign(url);
+  }
 }
 
-document.getElementById("nav").addEventListener("click", (event) => {
+let navLockUntil = 0;
+function navigateFromMenu(event) {
   const link = event.target.closest("a");
   if (!link) return;
+  const href = link.getAttribute("href");
+  if (!href) return;
   event.preventDefault();
-  go(link.getAttribute("href"));
+  event.stopPropagation();
+  const now = Date.now();
+  if (now < navLockUntil) return;
+  navLockUntil = now + 400;
+  go(href);
+}
+
+const navEl = document.getElementById("nav");
+navEl.addEventListener("click", navigateFromMenu);
+navEl.addEventListener("pointerup", (event) => {
+  if (event.pointerType === "mouse") return;
+  navigateFromMenu(event);
 });
 
 window.addEventListener("popstate", () => {
@@ -643,19 +662,42 @@ function syncMenuButton() {
   $("menuBtn").hidden = isMobileNav() ? false : currentPage() === "overview";
 }
 
+let overlayIgnoreUntil = 0;
+
 function setNavOpen(open) {
   document.body.classList.toggle("nav-open", open);
   $("navOverlay").hidden = !open;
   $("menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
   $("menuBtn").setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  if (open) {
+    overlayIgnoreUntil = Date.now() + 400;
+    setNotifyOpen(false);
+  }
 }
 
-$("menuBtn").addEventListener("click", () => {
+let menuLockUntil = 0;
+function toggleMobileNav() {
+  const now = Date.now();
+  if (now < menuLockUntil) return;
+  menuLockUntil = now + 400;
   if (isMobileNav()) setNavOpen(!document.body.classList.contains("nav-open"));
   else document.body.classList.toggle("nav-collapsed");
+}
+
+$("menuBtn").addEventListener("click", (event) => {
+  event.preventDefault();
+  toggleMobileNav();
+});
+$("menuBtn").addEventListener("pointerup", (event) => {
+  if (event.pointerType === "mouse") return;
+  event.preventDefault();
+  toggleMobileNav();
 });
 $("menuClose").addEventListener("click", () => setNavOpen(false));
-$("navOverlay").addEventListener("click", () => setNavOpen(false));
+$("navOverlay").addEventListener("click", () => {
+  if (Date.now() < overlayIgnoreUntil) return;
+  setNavOpen(false);
+});
 window.addEventListener("resize", () => {
   syncMenuButton();
   if (!isMobileNav()) setNavOpen(false);
@@ -753,6 +795,7 @@ $("notifyList").addEventListener("click", (event) => {
   go("/alerts");
 });
 document.addEventListener("click", (event) => {
+  if (Date.now() < navLockUntil) return;
   if (!$("notifyWrap").contains(event.target)) setNotifyOpen(false);
 });
 $("overviewAlerts").addEventListener("click", (event) => {
