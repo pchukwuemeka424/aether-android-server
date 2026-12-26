@@ -1,0 +1,184 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+ROOT="$(cd "$(dirname "$SOURCE")/.." && pwd)"
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+export PATH="$PREFIX/bin:/system/bin:${PATH:-}"
+PID_FILE="$ROOT/dashboard.pid"
+LOG_FILE="$ROOT/dashboard.log"
+CONFIG_FILE="$ROOT/config.json"
+
+port() {
+  if [ -n "${PORT:-}" ]; then
+    echo "$PORT"
+    return
+  fi
+  if [ -f "$CONFIG_FILE" ]; then
+    node -e "try{const c=require(process.argv[1]);process.stdout.write(String(c.port||8080))}catch{process.stdout.write('8080')}" "$CONFIG_FILE"
+    return
+  fi
+  echo 8080
+}
+
+iface_ip() {
+  local name="$1"
+  ifconfig "$name" 2>/dev/null | awk '/inet / {gsub("addr:","",$2); print $2; exit}'
+}
+
+lan_ip() {
+  local ip=""
+  if command -v ifconfig >/dev/null 2>&1; then
+    ip="$(iface_ip wlan0)"
+    if [ -z "$ip" ]; then ip="$(iface_ip wlan1)"; fi
+    if [ -z "$ip" ]; then
+      ip="$(ifconfig 2>/dev/null | awk '
+        /^[a-zA-Z0-9._-]+:/ { iface=$1; sub(":","",iface) }
+        /inet / {
+          addr=$2; sub("addr:","",addr);
+          if (iface !~ /^(lo|ccmni|rmnet|dummy|tun)/ && addr !~ /^127\./) { print addr; exit }
+        }')"
+    fi
+  fi
+  if [ -z "$ip" ] && command -v ip >/dev/null 2>&1; then
+    ip="$(ip -4 -o addr show 2>/dev/null | awk '$2 ~ /^wlan/ {print $4}' | cut -d/ -f1 | head -n1)"
+  fi
+  echo "${ip:-127.0.0.1}"
+}
+
+user_name() {
+  echo "${USER:-${LOGNAME:-android}}"
+}
+
+running_pid() {
+  if [ -f "$PID_FILE" ]; then
+    local pid
+    pid="$(cat "$PID_FILE" 2>/dev/null || true)"
+    if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+      echo "$pid"
+      return
+    fi
+  fi
+  pgrep -f "node $ROOT/server.js" 2>/dev/null | head -n1 || true
+}
+
+port_pid() {
+  local p
+  p="$(port)"
+  ss -lptn 2>/dev/null | awk -v port=":$p" '
+    $4 ~ port {
+      if (match($0, /pid=[0-9]+/)) {
+        print substr($0, RSTART + 4, RLENGTH - 4)
+        exit
+      }
+    }'
+}
+
+print_urls() {
+  local p ip user
+  p="$(port)"
+  ip="$(lan_ip)"
+  user="$(user_name)"
+  echo "Aether dashboard"
+  echo "web     : http://$ip:$p"
+  echo "local   : http://127.0.0.1:$p"
+  echo "ssh     : ssh -p 8022 $user@$ip"
+  echo "monitor : ssh -p 8022 $user@$ip monitor"
+}
+
+cmd_start() {
+  mkdir -p "$ROOT/logs"
+  local pid
+  pid="$(running_pid)"
+  if [ -z "$pid" ]; then pid="$(port_pid)"; fi
+  if [ -n "$pid" ]; then
+    echo "Aether is already running (pid $pid)"
+    print_urls
+    return
+  fi
+  if ! command -v node >/dev/null 2>&1; then
+    echo "Node.js is missing. Run: bash $ROOT/install.sh"
+    exit 1
+  fi
+  cd "$ROOT"
+  nohup node "$ROOT/server.js" > "$LOG_FILE" 2>&1 &
+  echo $! > "$PID_FILE"
+  sleep 1
+  pid="$(running_pid)"
+  if [ -z "$pid" ]; then
+    echo "Aether failed to start. See $LOG_FILE"
+    exit 1
+  fi
+  echo "Aether started (pid $pid)"
+  print_urls
+}
+
+cmd_stop() {
+  local pid extra
+  pid="$(running_pid)"
+  extra="$(port_pid)"
+  if [ -z "$pid" ] && [ -z "$extra" ]; then
+    rm -f "$PID_FILE"
+    echo "Aether is already stopped"
+    return
+  fi
+  for target in $pid $extra; do
+    [ -n "$target" ] || continue
+    kill "$target" 2>/dev/null || true
+  done
+  sleep 1
+  for target in $pid $extra; do
+    [ -n "$target" ] || continue
+    if kill -0 "$target" 2>/dev/null; then
+      kill -9 "$target" 2>/dev/null || true
+    fi
+  done
+  pkill -f "node $ROOT/server.js" 2>/dev/null || true
+  rm -f "$PID_FILE"
+  echo "Aether stopped"
+}
+
+cmd_status() {
+  local pid
+  pid="$(running_pid)"
+  if [ -n "$pid" ]; then
+    echo "Aether is running (pid $pid)"
+  else
+    echo "Aether is stopped"
+  fi
+  print_urls
+}
+
+cmd_url() {
+  print_urls
+}
+
+usage() {
+  cat <<EOF
+Aether Android Server
+
+Usage:
+  aether start
+  aether stop
+  aether restart
+  aether status
+  aether url
+
+No login is required. Open the web URL on the same Wi-Fi network.
+EOF
+}
+
+case "${1:-status}" in
+  start) cmd_start ;;
+  stop) cmd_stop ;;
+  restart) cmd_stop; cmd_start ;;
+  status) cmd_status ;;
+  url) cmd_url ;;
+  help|-h|--help) usage ;;
+  *) usage; exit 1 ;;
+esac

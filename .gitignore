@@ -1,0 +1,10 @@
+dist/
+node_modules/
+logs/
+*.log
+*.pid
+.DS_Store
+._*
+.env
+.env.*
+projects.json

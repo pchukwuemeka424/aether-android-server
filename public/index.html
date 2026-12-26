@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1f4d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Aether Android server dashboard. Open and use it with no login." />
+  <title>Aether · Android Server</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="nav-overlay" id="navOverlay" hidden></div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        </div>
+        <div>
+          <strong>Aether</strong>
+          <span>Android Server · v1.0.0</span>
+        </div>
+        <button type="button" class="icon-btn menu-close" id="menuClose" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav id="nav">
+        <a href="/overview" data-page="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+        <a href="/performance" data-page="performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Performance</a>
+        <a href="/memory" data-page="memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 6V4M12 6V4M16 6V4M8 18v2M12 18v2M16 18v2"/></svg>Memory</a>
+        <a href="/storage" data-page="storage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Storage</a>
+        <a href="/power" data-page="power"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 11h8"/></svg>Power</a>
+        <a href="/network" data-page="network"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Network</a>
+        <a href="/processes" data-page="processes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Processes</a>
+        <a href="/projects" data-page="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="M9 12h6M9 16h4"/></svg>Projects</a>
+        <a href="/alerts" data-page="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/></svg>Alerts</a>
+        <a href="/ssh" data-page="ssh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg>SSH Access</a>
+        <a href="/settings" data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+      </nav>
+      <div class="side-foot">
+        <div class="live-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          <div>
+            <strong>Live Telemetry</strong>
+            <span><i></i> Collecting system metrics</span>
+          </div>
+        </div>
+        <button id="pauseBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          Pause refresh
+        </button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="chrome">
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <label class="global-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+          <input id="globalSearch" type="search" placeholder="Search processes, services, or metrics..." />
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="chrome-actions">
+          <div class="notify" id="notifyWrap">
+            <button type="button" class="icon-btn" id="alertBell" aria-label="Open notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifyPanel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path d="M10 21h4"/></svg>
+              <span id="alertDot" class="notify-badge" hidden>0</span>
+            </button>
+            <div id="notifyPanel" class="notify-panel" hidden role="dialog" aria-label="Notifications">
+              <header>
+                <strong>Notifications</strong>
+                <span id="notifyCount">0 active</span>
+              </header>
+              <div id="notifyList" class="notify-list"></div>
+              <button type="button" class="notify-all" id="notifyViewAll">View all alerts</button>
+            </div>
+          </div>
+          <div class="avatar" aria-hidden="true">A</div>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Welcome back</p>
+          <p class="crumb" id="pageCrumb" hidden>Aether / <b>Performance</b></p>
+          <h1 id="pageTitle">Server Dashboard</h1>
+          <p class="sub" id="deviceTitle">Real-time health and performance of your Android server.</p>
+        </div>
+        <div class="top-meta">
+          <div class="meta-item" id="deviceMeta" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            <div><span>Device</span><strong id="deviceMetaName">—</strong></div>
+          </div>
+          <div class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <div><span>LAN IP</span><strong id="lanIp">—</strong></div>
+          </div>
+          <div class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div><span>Last Updated</span><strong id="updatedAt">—</strong></div>
+          </div>
+          <div class="pill" id="healthPill"><i></i> Connecting</div>
+        </div>
+      </header>
+
+      <section class="page" data-page="overview">
+        <section class="kpis">
+          <article class="kpi">
+            <header>
+              <span class="kpi-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>CPU</span>
+              <em class="delta" id="cpuDelta">—</em>
+            </header>
+            <strong id="cpuValue">—</strong>
+            <p class="kpi-foot" id="cpuHint">Waiting for telemetry</p>
+            <div class="meter"><i id="cpuMeter"></i></div>
+          </article>
+          <article class="kpi">
+            <header>
+              <span class="kpi-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 6V4M16 6V4M8 18v2M16 18v2"/></svg>Memory</span>
+              <em class="delta" id="memDelta">—</em>
+            </header>
+            <strong id="memValue">—</strong>
+            <p class="kpi-foot" id="memHint">Waiting for telemetry</p>
+            <div class="meter"><i id="memMeter"></i></div>
+          </article>
+          <article class="kpi">
+            <header>
+              <span class="kpi-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg>Storage</span>
+              <em class="delta" id="diskDelta">—</em>
+            </header>
+            <strong id="diskValue">—</strong>
+            <p class="kpi-foot" id="diskHint">Waiting for telemetry</p>
+            <div class="meter"><i id="diskMeter"></i></div>
+          </article>
+          <article class="kpi">
+            <header>
+              <span class="kpi-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/></svg>Battery</span>
+              <em class="delta" id="battDelta">—</em>
+            </header>
+            <strong id="battValue">—</strong>
+            <p class="kpi-foot" id="battHint">Waiting for telemetry</p>
+            <div class="meter"><i id="battMeter"></i></div>
+          </article>
+        </section>
+
+        <div class="score-row">
+          <article class="panel score" id="scoreCard">
+            <div class="score-ring" id="scoreRing">
+              <div>
+                <strong id="healthScore">—</strong>
+                <small>/ 100</small>
+              </div>
+            </div>
+            <div class="score-copy">
+              <span class="kpi-label">Health Score</span>
+              <p id="healthLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Waiting for telemetry</p>
+            </div>
+          </article>
+          <article class="panel">
+            <header>
+              <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path d="M10 21h4"/></svg>Active Alerts</h2>
+              <p id="alertCount">0 active</p>
+            </header>
+            <div id="overviewAlerts" class="alerts"></div>
+          </article>
+        </div>
+
+        <div class="panel-grid">
+          <article class="panel wide">
+            <header>
+              <div>
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>System Trend</h2>
+                <p>CPU, memory and load over the last samples</p>
+              </div>
+              <label class="range">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                <select id="trendRange" aria-label="Trend range">
+                  <option>Last 9 minutes</option>
+                </select>
+              </label>
+            </header>
+            <canvas id="overviewChart" height="220" data-axes="1"></canvas>
+            <div class="legend"><span><i class="c-cpu"></i>CPU %</span><span><i class="c-mem"></i>Memory %</span><span><i class="c-load"></i>Load</span></div>
+          </article>
+          <article class="panel">
+            <header>
+              <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg>Services</h2>
+              <p>Host Status</p>
+            </header>
+            <ul id="overviewServices" class="services"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" data-page="performance" hidden>
+        <div class="metric-row">
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+            <div><span>CPU Now</span><strong id="perfCpuNow">—</strong></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+            <div><span>CPU Avg</span><strong id="perfCpuAvg">—</strong></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg></div>
+            <div><span>CPU Peak</span><strong id="perfCpuPeak">—</strong></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-3"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+            <div><span>Load Now</span><strong id="perfLoadNow">—</strong></div>
+          </article>
+        </div>
+
+        <article class="panel chart-panel">
+          <header>
+            <h2>CPU and Load History</h2>
+            <label class="range">
+              <select id="perfRange" aria-label="Performance range">
+                <option>Last 9 minutes</option>
+              </select>
+            </label>
+          </header>
+          <canvas id="cpuChart" height="260" data-axes="1" data-fill="0"></canvas>
+          <div class="legend center"><span><i class="line c-cpu-line"></i>CPU %</span><span><i class="line c-load-line"></i>Load</span></div>
+        </article>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg></div>
+            <div><span>Load (1 min)</span><strong id="perfLoad1">—</strong></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg></div>
+            <div><span>Load (5 min)</span><strong id="perfLoad5">—</strong></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg></div>
+            <div><span>Load (15 min)</span><strong id="perfLoad15">—</strong></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div><span>Uptime</span><strong id="perfUptime">—</strong></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+            <div><span>CPU Cores</span><strong id="perfCores">—</strong></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+            <div><span>Load Avg</span><strong id="perfLoadAvg">—</strong></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg></div>
+            <div><span>Load Peak</span><strong id="perfLoadPeak">—</strong></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></div>
+            <div><span>Samples</span><strong id="perfSamples">—</strong></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" data-page="memory" hidden>
+        <div class="metric-row">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 6V4M16 6V4M8 18v2M16 18v2"/></svg></div><div><span>Memory Used</span><strong id="memUsed">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><span>Available</span><strong id="memAvail">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-3"/></svg></div><div><span>Swap Used</span><strong id="memSwap">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg></div><div><span>Memory Peak</span><strong id="memPeak">—</strong></div></article>
+        </div>
+        <article class="panel chart-panel">
+          <header>
+            <h2>Memory and Swap History</h2>
+            <label class="range"><select aria-label="Memory range"><option>Last 9 minutes</option></select></label>
+          </header>
+          <canvas id="memChart" height="240" data-axes="1" data-fill="0"></canvas>
+          <div class="legend center"><span><i class="line c-mem-line"></i>Memory %</span><span><i class="line c-swap-line"></i>Swap %</span></div>
+        </article>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/></svg></div><div><span>Used</span><strong id="memUsedBytes">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><span>Available</span><strong id="memAvailBytes">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg></div><div><span>Cached</span><strong id="memCached">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 16l9 5 9-5"/></svg></div><div><span>Buffers</span><strong id="memBuffers">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><span>Swap Used</span><strong id="memSwapUsed">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></div><div><span>Swap Free</span><strong id="memSwapFree">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 7-8"/></svg></div><div><span>Swap Total</span><strong id="memSwapTotal">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/></svg></div><div><span>Total RAM</span><strong id="memTotal">—</strong></div></article>
+        </div>
+      </section>
+
+      <section class="page" data-page="storage" hidden>
+        <div class="metric-row">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></div><div><span>System Data</span><strong id="diskUsedPct">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/></svg></div><div><span>Shared Storage</span><strong id="shareUsedPct">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><span>Data Free</span><strong id="diskFreeTop">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 7-8"/></svg></div><div><span>Shared Free</span><strong id="shareFreeTop">—</strong></div></article>
+        </div>
+        <article class="panel chart-panel">
+          <header>
+            <h2>Disk History</h2>
+            <label class="range"><select aria-label="Storage range"><option>Last 9 minutes</option></select></label>
+          </header>
+          <canvas id="diskChart" height="240" data-axes="1" data-fill="0"></canvas>
+          <div class="legend center"><span><i class="line c-cpu-line"></i>System data %</span></div>
+        </article>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></div><div><span>Data Used</span><strong id="diskUsedBytes">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7"/></svg></div><div><span>Data Free</span><strong id="diskFreeBytes">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/></svg></div><div><span>Shared Used</span><strong id="shareUsedBytes">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 7-8"/></svg></div><div><span>Shared Free</span><strong id="shareFreeBytes">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></div><div><span>Data Total</span><strong id="diskTotal">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></div><div><span>Shared Total</span><strong id="shareTotal">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/></svg></div><div><span>Data Mount</span><strong id="diskMount">/data</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg></div><div><span>Shared Mount</span><strong id="shareMount">/storage</strong></div></article>
+        </div>
+      </section>
+
+      <section class="page" data-page="power" hidden>
+        <div class="metric-row">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/></svg></div><div><span>Charge</span><strong id="battCharge">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><div><span>Status</span><strong id="battStatus">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/></svg></div><div><span>Health</span><strong id="battHealth">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0z"/></svg></div><div><span>Temperature</span><strong id="battTemp">—</strong></div></article>
+        </div>
+        <article class="panel chart-panel">
+          <header>
+            <h2>Battery History</h2>
+            <label class="range"><select aria-label="Power range"><option>Last 9 minutes</option></select></label>
+          </header>
+          <canvas id="battChart" height="240" data-axes="1" data-fill="0"></canvas>
+          <div class="legend center"><span><i class="line c-cpu-line"></i>Charge %</span></div>
+        </article>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><div><span>Voltage</span><strong id="battVoltage">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><span>Current</span><strong id="battCurrent">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg></div><div><span>Plugged</span><strong id="battPlugged">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></div><div><span>Technology</span><strong id="battTech">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></div><div><span>Level</span><strong id="battLevel">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 7-8"/></svg></div><div><span>Charge Peak</span><strong id="battPeak">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7"/></svg></div><div><span>Charge Avg</span><strong id="battAvg">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></div><div><span>Samples</span><strong id="battSamples">—</strong></div></article>
+        </div>
+      </section>
+
+      <section class="page" data-page="network" hidden>
+        <div class="metric-row">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div><span>LAN IP</span><strong id="netLan">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a9 9 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></div><div><span>Wi-Fi</span><strong id="netWifi">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/></svg></div><div><span>Mobile Data</span><strong id="netMobile">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><span>Interfaces</span><strong id="netCount">—</strong></div></article>
+        </div>
+        <div class="panel-grid detail-split">
+          <article class="panel">
+            <header><h2>Interfaces</h2><p>Live addresses</p></header>
+            <ul id="ifaceList" class="ifaces"></ul>
+          </article>
+          <article class="panel">
+            <header><h2>Device</h2><p>Build identity</p></header>
+            <div class="metric-grid compact" id="deviceCards">
+              <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/></svg></div><div><span>Brand</span><strong id="devBrand">—</strong></div></article>
+              <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/></svg></div><div><span>Model</span><strong id="devModel">—</strong></div></article>
+              <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></div><div><span>Android</span><strong id="devAndroid">—</strong></div></article>
+              <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7"/></svg></div><div><span>SDK</span><strong id="devSdk">—</strong></div></article>
+              <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 19a7 7 0 0 1 14 0"/></svg></div><div><span>User</span><strong id="devUser">—</strong></div></article>
+              <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><span>Uptime</span><strong id="devUptime">—</strong></div></article>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" data-page="processes" hidden>
+        <div class="metric-row">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div><span>Processes</span><strong id="procTotal">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 7-8"/></svg></div><div><span>Top CPU</span><strong id="procTopCpu">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/></svg></div><div><span>Top Memory</span><strong id="procTopMem">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg></div><div><span>Showing</span><strong id="procShown">—</strong></div></article>
+        </div>
+        <article class="panel chart-panel">
+          <header>
+            <h2>Process List</h2>
+            <div class="toolbar">
+              <label class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+                <input id="procSearch" type="search" placeholder="Search PID or command" />
+              </label>
+              <select id="procSort">
+                <option value="cpu">Sort by CPU</option>
+                <option value="mem">Sort by memory</option>
+                <option value="rss">Sort by RSS</option>
+                <option value="pid">Sort by PID</option>
+              </select>
+              <span id="procCount" class="muted"></span>
+            </div>
+          </header>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>PID</th><th>CPU</th><th>MEM</th><th>RSS</th><th>Elapsed</th><th>Command</th></tr>
+              </thead>
+              <tbody id="procBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="page" data-page="projects" hidden>
+        <div class="metric-row">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/></svg></div><div><span>Projects</span><strong id="projTotal">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></div><div><span>Running</span><strong id="projRunning">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></div><div><span>Stopped</span><strong id="projStopped">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><span>Listening</span><strong id="projListen">—</strong></div></article>
+        </div>
+        <article class="panel chart-panel">
+          <header>
+            <h2>Deployed Projects</h2>
+            <div class="toolbar">
+              <label class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+                <input id="projSearch" type="search" placeholder="Search name, folder, or port" />
+              </label>
+              <span id="projCount" class="muted"></span>
+            </div>
+          </header>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Project</th><th>Status</th><th>PID</th><th>Port</th><th>CPU</th><th>Memory</th><th>Uptime</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="projBody"></tbody>
+            </table>
+          </div>
+          <p id="projMsg" class="muted"></p>
+        </article>
+        <div class="panel-grid detail-split">
+          <article class="panel">
+            <header><h2>Register Project</h2><p>Folder must stay inside the home directory</p></header>
+            <form id="projectForm" class="settings wide">
+              <label>Name
+                <input id="projName" type="text" placeholder="my-api" required />
+              </label>
+              <label>Folder
+                <input id="projCwd" type="text" placeholder="~/my-api" required />
+              </label>
+              <label>Start command
+                <input id="projCommand" type="text" placeholder="node server.js" required />
+              </label>
+              <label>Port
+                <input id="projPort" type="number" min="1" max="65535" placeholder="3000" />
+              </label>
+              <div class="actions">
+                <button type="submit" class="primary">Save project</button>
+              </div>
+              <p id="projFormMsg" class="muted"></p>
+            </form>
+          </article>
+          <article class="panel">
+            <header>
+              <h2>Recent Logs</h2>
+              <p id="projLogTitle">Select Logs on a project</p>
+            </header>
+            <pre id="projLogs" class="log-view">No project selected.</pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" data-page="alerts" hidden>
+        <div class="metric-row">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/></svg></div><div><span>Active</span><strong id="alertActive">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/></svg></div><div><span>Warnings</span><strong id="alertWarn">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3L12 3z"/></svg></div><div><span>Critical</span><strong id="alertCrit">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg></div><div><span>History</span><strong id="alertHistCount">—</strong></div></article>
+        </div>
+        <article class="panel">
+          <header><h2>Current Alerts</h2><p>Live thresholds</p></header>
+          <div id="currentAlerts" class="alerts"></div>
+        </article>
+        <article class="panel chart-panel">
+          <header><h2>Alert History</h2><p>Recent changes</p></header>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Level</th><th>Message</th></tr></thead>
+              <tbody id="alertBody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="alertPager">
+            <span id="alertPageInfo" class="muted">0 alerts</span>
+            <label class="pager-size">Rows
+              <select id="alertPageSize" aria-label="Alert rows per page">
+                <option value="5" selected>5</option>
+                <option value="8">8</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+              </select>
+            </label>
+            <div class="pager-actions">
+              <button type="button" id="alertPrev">Previous</button>
+              <span id="alertPageLabel">Page 1 of 1</span>
+              <button type="button" id="alertNext">Next</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="page" data-page="ssh" hidden>
+        <div class="metric-row">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg></div><div><span>Daemon</span><strong id="sshDaemon">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></div><div><span>Port</span><strong id="sshPort">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div><span>Sessions</span><strong id="sshSessions">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 19a7 7 0 0 1 14 0"/></svg></div><div><span>User</span><strong id="sshUser">—</strong></div></article>
+        </div>
+        <div class="panel-grid detail-split">
+          <article class="panel">
+            <header><h2>SSH Access</h2><p>Remote login</p></header>
+            <p class="ssh-command" id="sshCommand">ssh -p 8022 user@device</p>
+            <div class="actions">
+              <button type="button" class="primary" id="copySsh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg>Copy SSH command</button>
+              <button type="button" id="copyMonitor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg>Copy monitor command</button>
+            </div>
+          </article>
+          <article class="panel">
+            <header><h2>Access Notes</h2><p>Keep Termux awake</p></header>
+            <ul class="notes">
+              <li>SSH listens on port 8022.</li>
+              <li>Run <code>sshd</code> in Termux if the daemon stops.</li>
+              <li>Use <code>monitor</code> for a one-shot SSH snapshot.</li>
+              <li>Dashboard API: <code>/api/snapshot</code></li>
+              <li>The web dashboard has no login. Use it on a trusted local network.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" data-page="settings" hidden>
+        <div class="metric-row">
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><span>Refresh</span><strong id="setRefresh">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/></svg></div><div><span>Memory Warn</span><strong id="setMemWarn">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/></svg></div><div><span>Battery Warn</span><strong id="setBattWarn">—</strong></div></article>
+          <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0z"/></svg></div><div><span>Temp Warn</span><strong id="setTempWarn">—</strong></div></article>
+        </div>
+        <article class="panel">
+          <header><h2>Dashboard Settings</h2><p>Saved in this browser</p></header>
+          <form id="settingsForm" class="settings wide">
+            <label>Refresh interval
+              <select id="refreshMs">
+                <option value="2000">2 seconds</option>
+                <option value="3000" selected>3 seconds</option>
+                <option value="5000">5 seconds</option>
+                <option value="10000">10 seconds</option>
+              </select>
+            </label>
+            <label>Memory warning %
+              <input id="memWarn" type="number" min="50" max="99" value="85" />
+            </label>
+            <label>Battery warning %
+              <input id="battWarn" type="number" min="5" max="50" value="20" />
+            </label>
+            <label>Temperature warning °C
+              <input id="tempWarn" type="number" min="30" max="60" value="40" />
+            </label>
+            <div class="actions">
+              <button type="submit" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Save settings</button>
+              <button type="button" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 21h14"/></svg>Export snapshot</button>
+            </div>
+            <p id="settingsMsg" class="muted"></p>
+          </form>
+        </article>
+        <article class="panel">
+          <header><h2>Product</h2><p>Installed copy of Aether</p></header>
+          <div class="metric-grid compact" id="productCards">
+            <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/></svg></div><div><span>Product</span><strong id="aboutName">Aether</strong></div></article>
+            <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 8h14"/></svg></div><div><span>Version</span><strong id="aboutVersion">1.0.0</strong></div></article>
+            <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg></div><div><span>Dashboard URL</span><strong id="aboutUrl">—</strong></div></article>
+            <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg></div><div><span>Login</span><strong id="aboutLogin">Not required</strong></div></article>
+            <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/></svg></div><div><span>Install folder</span><strong id="aboutInstall">—</strong></div></article>
+            <article class="metric-card"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7"/></svg></div><div><span>Commands</span><strong>aether start</strong></div></article>
+          </div>
+          <p class="muted about-note">Anyone on the same Wi-Fi can open the dashboard URL. Keep this device on a trusted local network.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

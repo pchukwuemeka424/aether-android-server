@@ -1,0 +1,17 @@
+{
+  "name": "Aether Android Server",
+  "short_name": "Aether",
+  "description": "Monitor and manage an Android server from the browser. No login required.",
+  "start_url": "/overview",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#0b1f4d",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
